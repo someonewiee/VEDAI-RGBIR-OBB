@@ -1,0 +1,11 @@
+# FLIR aligned 数据集（RGB + IR 双模态），3 类
+path: /root/B1_ultralytics/data/FLIR
+train: images/train
+val: images/val
+test: images/val
+
+nc: 3
+names:
+  0: person
+  1: bicycle
+  2: car

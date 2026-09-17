@@ -1,0 +1,8 @@
+# VEDAI 旋转框（OBB），单类 vehicle，RGB 单模态
+path: /root/B1_ultralytics/data/VEDAI_obb
+train: images/train
+val: images/val
+
+nc: 1
+names:
+  0: vehicle

@@ -1,0 +1,16 @@
+# VEDAI 多模态（RGB+IR）+ 旋转框（OBB），9 类
+path: /root/B1_ultralytics/data/VEDAI_mm_9cls
+train: images/train
+val: images/val
+
+nc: 9
+names:
+  0: car
+  1: truck
+  2: tractor
+  3: camping car
+  4: van
+  5: other
+  6: pickup
+  7: boat
+  8: plane

@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.eggs/
+*.egg-info/
+
+# Model weights / checkpoints
+*.pt
+*.pth
+*.onnx
+*.engine
+*.torchscript
+
+# Data (not redistributed — download from official sources)
+data/
+datasets/
+*.tar
+*.tar.001
+*.tar.002
+
+# Training outputs
+runs/
+runs_vedai/
+results/
+results_vedai/
+*.log
+
+# Figures / plots (generated)
+*.png
+*.jpg
+*.svg
+*.pdf
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
