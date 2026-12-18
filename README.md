@@ -2,7 +2,7 @@
 
 Official implementation of the paper:
 
-> **Rotated-Box Multi-Modal Vehicle Detection in Aerial Imagery: A Systematic Study with an Empirical Re-examination of Modality Misalignment**
+> **Rotated-Box Multi-Modal Aerial Vehicle Detection with a Re-examination of Modality Misalignment**
 >
 > *Yi Wu* — Jiangxi Institute of Applied Science and Technology, Nanchang, China
 
@@ -129,6 +129,34 @@ Reference relay scripts are under `scripts/` (e.g. `run_align2b.sh` chains `warp
 
 ---
 
+## Statistical Reproducibility (`analysis/`)
+
+The `analysis/` directory contains the bespoke statistical and diagnostic scripts that produce every table and figure in the paper. Each script is self-contained (pure NumPy/SciPy where possible) so the numbers can be independently verified:
+
+| Script | Paper | What it computes |
+|---|---|---|
+| `tost_power.py` | §4.9 | Paired bootstrap (50k) + permutation test + **TOST equivalence test** + **power analysis** over 8 seeds |
+| `multiseed_bootstrap7.py` | §4.9 | Paired bootstrap / permutation / leave-one-seed-out sensitivity |
+| `run_val_multiseed8.py` | §4.9 | Official validation of the 8-seed none/BMA models → `multiseed_val8.txt` |
+| `analyze_car_pickup_grouped.py` | §4.5, Table 7 | car–pickup discriminability: **image-grouped leave-one-image-out 1-NN** + image-cluster bootstrap + image-grouped permutation test |
+| `measure_misalign.py` | §4.4 | Phase-correlation measurement of global RGB–IR translational misalignment |
+| `calibrate_phase.py` | §4.4 | Phase-correlation cross-validation via synthetic calibration |
+| `analyze_misalign_tail.py` | §4.4 | Misalignment distribution / tail analysis |
+| `run_misalign_exp.py`, `run_bidir_misalign.py` | §4.8 | Synthetic-translation misalignment experiments |
+| `exp_perturb_sensitivity.py` | §4.9 | Weight-perturbation sharpness (Keskar-style layer-wise Gaussian noise) |
+| `exp_landscape.py`, `exp_hessian.py` | §4.9 | Loss-landscape interpolation / Hessian-spectrum attempt |
+| `run_confusion.py`, `run_confusion2.py` | §4.6 | Per-class confusion matrix |
+| `summarize_stepwise.py` | Table 2 | Stepwise-gain summary (HBB → OBB → early fusion → dual-branch) |
+| `convert_dronevehicle.py`, `summarize_dronevehicle.py` | §4.10, Table 12 | DroneVehicle conversion + 3-seed none/BMA summary |
+| `prof_efficiency.py` | Table 9 | Parameters / FLOPs / FPS (RTX 4090, batch 1, fp32, forward-only) |
+| `prof_offset_stats.py`, `profile_vedai.py` | analysis | Offset-field statistics / dataset profile |
+| `analyze_vedai_split.py` | §4.1 | VEDAI 1246-vs-1210 split accounting (36 images absent from all ten official folds) |
+| `plot_*.py` | Figures 1–12 | Figure generation scripts |
+
+> **Path convention.** These scripts were executed on the authors' server under `/root/B1_ultralytics/`. Pure-analysis scripts take their inputs via a top-level constant or environment variable (e.g. `VEDAI_VAL_ROOT` in `analyze_car_pickup_grouped.py`); training/validation scripts additionally require the Ultralytics source on `PYTHONPATH` and the downloaded datasets. Adjust the paths at the top of each script for your own environment.
+
+---
+
 ## Repository Layout
 
 ```
@@ -141,6 +169,7 @@ Reference relay scripts are under `scripts/` (e.g. `run_align2b.sh` chains `warp
 ├── configs/                    # dataset YAML configs (9-class multi-modal is the main one)
 ├── scripts/                    # download + relay training shell scripts
 ├── tools/                      # smoke-test (verify_*.py) and result-comparison scripts
+├── analysis/                   # statistical/diagnostic reproducibility scripts (see above)
 ├── requirements.txt
 └── LICENSE
 ```
@@ -153,12 +182,12 @@ If you use this code, please cite:
 
 ```bibtex
 @article{wu2026rotated,
-  title   = {Rotated-Box Multi-Modal Vehicle Detection in Aerial Imagery:
-             A Systematic Study with an Empirical Re-examination of Modality Misalignment},
+  title   = {Rotated-Box Multi-Modal Aerial Vehicle Detection with a
+             Re-examination of Modality Misalignment},
   author  = {Wu, Yi},
-  journal = {Remote Sensing},
+  journal = {Scientific Reports},
   year    = {2026},
-  note    = {submitted}
+  note    = {under review}
 }
 ```
 

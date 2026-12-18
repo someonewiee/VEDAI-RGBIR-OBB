@@ -1,0 +1,12 @@
+# DroneVehicle 多模态（RGB+IR）+ 旋转框（OBB），5 类
+path: /root/B1_ultralytics/data/DroneVehicle
+train: images/train
+val: images/val
+
+nc: 5
+names:
+  0: car
+  1: truck
+  2: bus
+  3: van
+  4: freight_car
